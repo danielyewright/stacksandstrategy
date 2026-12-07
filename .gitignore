@@ -1,0 +1,41 @@
+# Local secrets (keep safe configuration templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# JavaScript dependencies, builds, and caches
+node_modules/
+dist/
+.vite/
+.vite-temp/
+coverage/
+*.tsbuildinfo
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# Local database cluster and runtime output
+.test-pg/
+*.log
+*.pid
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
