@@ -57,21 +57,22 @@ def main():
             request(browser, "POST", "/login", credentials)
         print("PASS invite-only registration, duplicate handling, login and cookies")
         trade = dict(asset="ES", setup="Local smoke test", direction="Long",
-                     opened_at="2026-12-07T10:15:00-05:00", status="Open",
-                     entry="6000.125", size="2", pnl="-25.50")
+                     opened_at="2026-12-07T10:15:00-05:00", result="Loss", rr_ratio="2",
+                     stop="5990.125", target="6020.125", size="2", pnl="-0.255",
+                     equity="10000", point_gain_loss="-10", trade_rate=8)
         request(first, "POST", "/trades", {**trade, "opened_at": "2026-12-07T10:15:00"}, 422)
         trade_id = request(first, "POST", "/trades", trade, 201)["id"]
         path = f"/trades/{trade_id}"
-        request(first, "PUT", path, {**trade, "status": "Closed"})
-        review = dict(adherence="Yes", notes="Private smoke test note", lesson="Wait", rating=8)
+        request(first, "PUT", path, {**trade, "result": "Win"})
+        review = dict(adherence="Yes", notes="Private smoke test note", adjustment="Wait for confirmation", mistakes="Entered early")
         request(first, "PUT", path + "/review", review)
         request(first, "PUT", path + "/chart", b"invalid", 415)
         request(first, "PUT", path + "/chart", b"x" * (5 * 1024 * 1024 + 1), 413)
         request(first, "PUT", path + "/chart", PNG)
         assert request(first, "GET", path + "/chart") == PNG
         saved = next(row for row in request(first, "GET", "/trades") if row["id"] == trade_id)
-        assert saved["details"]["status"] == "Closed"
-        assert saved["details"]["entry"] == "6000.125"
+        assert saved["details"]["result"] == "Win"
+        assert saved["details"]["stop"] == "5990.125"
         assert saved["review"]["notes"] == review["notes"] and saved["has_chart"]
         print("PASS trade create/edit, decimal and timezone data, private review, chart round-trip and limits")
         assert request(second, "GET", "/trades") == []

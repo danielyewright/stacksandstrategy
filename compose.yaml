@@ -24,6 +24,7 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:?Set a production database password}
       JOURNAL_INVITE: ${JOURNAL_INVITE:?Set a private production invitation code}
       COOKIE_SECURE: "1"
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-}
     depends_on:
       db:
         condition: service_healthy

@@ -5,11 +5,14 @@ import sys
 
 def main():
     try:
+        import certifi
+        import tzdata
         import fastapi
         import psycopg2
         import uvicorn
-    except ImportError:
-        print("Install API dependencies: python -m pip install -r api/requirements.txt")
+    except ImportError as failure:
+        print(f"Missing API dependency: {failure.name}")
+        print(f'Install API dependencies: "{sys.executable}" -m pip install -r api/requirements.txt')
         return 2
 
     try:

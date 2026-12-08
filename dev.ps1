@@ -5,7 +5,7 @@ param()
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $children = @()
-$settingNames = @('DATABASE_URL', 'JOURNAL_INVITE', 'COOKIE_SECURE')
+$settingNames = @('DATABASE_URL', 'JOURNAL_INVITE', 'COOKIE_SECURE', 'DISCORD_WEBHOOK_URL')
 $previousSettings = @{}
 foreach ($name in $settingNames) {
     $previousSettings[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
@@ -16,7 +16,7 @@ try {
     $envFile = Join-Path $root '.env'
     if (Test-Path -LiteralPath $envFile) {
         foreach ($line in Get-Content -LiteralPath $envFile) {
-            if ($line -match '^\s*(DATABASE_URL|JOURNAL_INVITE|COOKIE_SECURE)\s*=\s*(.*?)\s*$') {
+            if ($line -match '^\s*(DATABASE_URL|JOURNAL_INVITE|COOKIE_SECURE|DISCORD_WEBHOOK_URL)\s*=\s*(.*?)\s*$') {
                 $name = $Matches[1]
                 $value = $Matches[2]
                 if ($value.Length -ge 2 -and (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'")))) {

@@ -2,7 +2,8 @@ FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY index.html src.jsx style.css vite.config.js ./
+COPY index.html src.jsx Performance.jsx Reports.jsx ThemeMode.jsx style.css vite.config.js ./
+COPY public ./public
 RUN npm run build
 
 FROM nginx:stable-alpine
