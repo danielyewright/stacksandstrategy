@@ -1,8 +1,8 @@
 FROM node:24-alpine AS build
-WORKDIR /web
+WORKDIR ./web
 COPY package*.json ./
 RUN npm ci
-COPY . ./
+COPY . .
 RUN npm run build
 
 FROM nginx:alpine
