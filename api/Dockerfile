@@ -5,7 +5,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 RUN useradd --create-home api
 #COPY --chown=journal:journal main.py performance.py reports.py ./
-COPY main.py performance.py reports.py ./
+COPY . ./
 USER api
 EXPOSE 8000
 CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
