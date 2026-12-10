@@ -1,30 +1,36 @@
 services:
   db:
     image: postgres:17
+    container_name: db
     environment:
-      POSTGRES_DB: stacksandstrategy
-      POSTGRES_USER: journal
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a production database password}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U journal -d stacksandstrategy"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
-      retries: 12
+      retries: 5
     volumes:
-      - journal_data:/var/lib/postgresql/data
+      - pg_data:/var/lib/postgresql/data
   api:
     build: ./api
+    container_name: api
     restart: unless-stopped
     environment:
       PGHOST: db
       PGPORT: "5432"
-      PGDATABASE: stacksandstrategy
-      PGUSER: journal
-      PGPASSWORD: ${POSTGRES_PASSWORD:?Set a production database password}
-      JOURNAL_INVITE: ${JOURNAL_INVITE:?Set a private production invitation code}
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      JOURNAL_INVITE: ${JOURNAL_INVITE:-}
       COOKIE_SECURE: "1"
       DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-}
+    ports:
+      - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -48,4 +54,4 @@ services:
       timeout: 5s
       retries: 6
 volumes:
-  journal_data:
+  pg_data:
